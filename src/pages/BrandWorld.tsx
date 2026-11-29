@@ -121,7 +121,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   const t = w.theme
   const dark = parseInt(t.ground.slice(1, 3), 16) < 100
   // Long names get a smaller title so they do not bury the picture behind them.
-  const titleSize = p.title.length > 18 ? 'clamp(48px, 10vw, 168px)' : 'clamp(60px, 14.5vw, 240px)'
+  const titleSize = p.title.length > 18 ? 'clamp(48px, 10vw, 168px)' : 'clamp(52px, 14.5vw, 240px)'
   const facts: [string, string][] = [['Role', p.role], ['Discipline', p.discipline], ['Years', p.years]]
   const sections = ([
     ['What I made', p.made],
@@ -145,7 +145,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
 
   return (
     <div className={FLIP ? 'bw bw-flip' : 'bw'} style={{ background: t.ground, color: t.ink, minHeight: '100dvh' }}>
-      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 150, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}cc, transparent)` }}>
+      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 170, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}f0 0%, ${t.ground}d1 55%, ${t.ground}00 100%)` }}>
         {FLIP ? <>{nav}{mark}</> : <>{mark}{nav}</>}
       </header>
 

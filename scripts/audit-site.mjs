@@ -68,7 +68,7 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot
   const scan = (name, text) => { const m = text.match(banned); if (m) hits.push(`${name}: ${m[0]}`) }
   for (const u of all) scan(u, html[u])
   for (const f of ['llms.txt', 'robots.txt', 'sitemap.xml', 'site.webmanifest']) scan(f, fs.readFileSync(path.join(dist, f), 'utf8'))
-  log(hits.length === 0, 'No banned strings (ADN-1, Active Deterrence, Aboladale, Eseme typo, fundraising, freelance or hire-me wording, small-business pitch, old privacy inbox, the removed caption)', hits.slice(0, 4).join('; '))
+  log(hits.length === 0, 'No banned strings (ADN-1, Active Deterrence, Eseme typo, fundraising, freelance or hire-me wording, small-business pitch, old privacy inbox, the removed caption)', hits.slice(0, 4).join('; '))
   log(/name="robots" content="noindex, follow"/.test(html['/blog']), 'Blog is noindex until it has posts') }
 
 // 17 The name label above the E must be styled (it is drawn in the browser, so only the built CSS can be checked)
