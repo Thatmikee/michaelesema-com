@@ -49,7 +49,7 @@ export function Home() {
       <Meta title="Michael Esema | Graphic & Multimedia Designer & Business Strategist" desc="Portfolio of Michael Esema, a UK graphic and multimedia designer and business strategist. Brand identity, print and web design." path="/" />
       <div className="sx-top">
       <p className="sx-head"><Mask>Graphic &amp; Multimedia</Mask><Mask delay={0.08}>Designer and</Mask><Mask delay={0.16}>Business Strategist</Mask></p>
-      <p className="sx-para"><Mask delay={0.24}>Brands, print and websites for hotels, caterers, events and publishers. I'm an accountant who became a designer: I ran a hotel's books and its brand, so everything I make is checked against the numbers.</Mask></p>
+      <p className="sx-para"><Mask delay={0.24}>Brands, print and websites, made for a hotel, a caterer and an events brand. I'm an accountant who became a designer: I ran a hotel's books and its brand, so I design with the numbers in view.</Mask></p>
       <h1 className="sx-h1"><span className="sx-sr">Michael Esema</span><Mask delay={0.36}><GlassWord lines={['Esema']} auto={small || coarse} align={FLIP ? 'right' : 'left'} tag="Michael" /></Mask></h1>
       </div>
       <Stage />
@@ -99,7 +99,7 @@ export function Work() {
   const wide = useMedia('(min-width: 1100px)')
   return (
     <main id="sx-main" tabIndex={-1} className="sx-main">
-      <Meta title="Work | Michael Esema" desc="Selected design work by Michael Esema: brand identity, print, publication design and websites." path="/work" />
+      <Meta title="Work | Michael Esema" desc="Selected design work by Michael Esema: brand identity, print and websites." path="/work" />
       <h1 className="sx-sr">Selected work</h1>
       {wide ? <Suspense fallback={<WorkStack />}><WorkWide /></Suspense> : <WorkStack />}
     </main>
@@ -127,7 +127,7 @@ export function About() {
       </section>
       <section className="sx-row"><h2 className="sx-label">Who it’s for</h2>
         <div className="sx-prose">
-          <p>For people who run a business, or hire for one, and want design they can explain in numbers. I have worked with a hotel, a caterer, an events brand and a publication.</p>
+          <p>For people who run a business, or hire for one, and want design they can explain in numbers. I have worked with a hotel, a caterer and an events brand.</p>
         </div>
       </section>
       <section className="sx-row"><h2 className="sx-label">Story</h2>
@@ -135,7 +135,7 @@ export function About() {
           <p>It started with a party. In 2018, as I finished my accounting degree in Nigeria, I became part-time design lead for Silent Party 9ja, an events brand where everyone wears headphones and picks their own channel. I made its flyers and its look until February 2023, and learned what a good poster does for a room.</p>
           <p>In 2019 I joined B’s Hive Hotels &amp; Suites in Abuja as Head Accountant. I kept the books, and I also designed the hotel’s logo, letterhead, promotions and social media. Having the numbers and the brand in front of me at the same time shaped how I work. Over time I took on more of the running of the hotel and became its Manager.</p>
           <p>I kept studying alongside it. An MBA at the Nigerian Defence Academy came in 2022, then an MSc in International Business Management at Manchester Metropolitan University, finished with a Merit in 2024. Lean Six Sigma followed in 2025, which gives me the process side to go with the creative side.</p>
-          <p>In the UK I founded Mykei Securities Ltd, a security technology company, and designed its brand, its website and its publication, The Signal.</p>
+          <p>In the UK I founded Mykei Securities Ltd and designed its brand, its website and its publication, The Signal.</p>
           <p>Most recently I designed the identity for Sarah Bellus, a Nigerian caterer in the UK, and a new identity and booking site for Silent Party 9ja, where it all began.</p>
         </div>
       </section>

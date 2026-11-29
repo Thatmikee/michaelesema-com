@@ -136,7 +136,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   )
   const nav = (
     <nav aria-label="Primary" style={{ position: 'absolute', [FLIP ? 'left' : 'right']: 'clamp(16px, 2.2vw, 32px)', top: 14, display: 'grid', justifyItems: 'start' }}>
-      {[['Home', '/'], ['Work', '/work'], ['Blog', '/blog'], ['About', '/about']].map(([label, to]) => (
+      {[['Home', '/'], ['Work', '/work'], ['About', '/about']].map(([label, to]) => (
         <Link key={to} to={to} className="bw-nav" style={{ font: "800 16px/24px var(--font-sans)", textTransform: 'uppercase' }}>{label}</Link>
       ))}
       <a href="mailto:hello@michaelesema.com" className="bw-nav" style={{ font: "800 16px/24px var(--font-sans)", textTransform: 'uppercase' }}>Contact</a>

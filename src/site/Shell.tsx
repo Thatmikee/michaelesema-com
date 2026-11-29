@@ -34,7 +34,6 @@ function Chrome() {
     <nav className="sx-nav" aria-label="Primary">
       <NavLink to="/" end>Home</NavLink>
       <NavLink to="/work">Work</NavLink>
-      <NavLink to="/blog">Blog</NavLink>
       <NavLink to="/about">About</NavLink>
       <a href="mailto:hello@michaelesema.com">Contact</a>
     </nav>

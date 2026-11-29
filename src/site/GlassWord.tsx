@@ -53,7 +53,7 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
 // and it sits PHI cubed smaller than itself above the letter, so it is tied to the letter at
 // every size. Its baseline is about 0.82 of its font size from the top of its box.
 const PHI = 1.618033988749895
-const tagLayout = (capCss: number) => { const size = Math.max(12, capCss / PHI ** 5); return { size, gap: size / PHI ** 3, baseline: 0.82 * size } }
+const tagLayout = (capCss: number) => { const size = Math.max(14, capCss / PHI ** 5); return { size, gap: size / PHI ** 3, baseline: 0.82 * size } }
 
 // `tag` is a small label set just above the first letter (on Home it is "Michael" over the E).
 type Props = { lines: string[]; auto?: boolean; align?: 'left' | 'right'; tag?: string; onInteract?: () => void }

@@ -73,7 +73,7 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 /* Work: scroll-stepped stage on wide screens */
 .sx-work { position: relative; }
 .sx-stage { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
-.sx-num { position: absolute; left: 2.2vw; top: 50%; transform: translateY(-50%); font: 500 clamp(56px, 7vw, 104px)/1 var(--sx-display); overflow: hidden; min-width: 2ch; }
+.sx-num { font-variant-numeric: lining-nums; position: absolute; left: 2.2vw; top: 50%; transform: translateY(-50%); font: 500 clamp(56px, 7vw, 104px)/1 var(--sx-display); overflow: hidden; min-width: 2ch; }
 .sx-num span { display: block; }
 .sx-thumbs { position: absolute; left: 18.5vw; top: 50%; transform: translateY(-50%); width: 15vw; display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
 .sx-thumbs li { aspect-ratio: 217 / 135; background: var(--sx-pale); padding: 7%; opacity: 0.4; transition: opacity 0.35s; }

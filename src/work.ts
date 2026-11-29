@@ -108,11 +108,11 @@ export const PROJECTS: Project[] = [
     home: true,
     title: 'Silent Party 9ja',
     discipline: 'Event branding, promotional materials, website',
-    years: '2018 to 2023, new site 2026',
+    years: '2018 to 2026',
     role: 'Design lead',
     summary: 'Part-time design lead for a silent-disco events brand in Nigeria from 2018 to 2023, and the designer of its new identity and booking site in 2026.',
-    brief: 'Lead design for Silent Party 9ja, a silent-disco events brand in Nigeria: part-time design lead from 2018 to February 2023. In 2026 I designed a new identity and booking site.',
-    challenge: 'Silent Party 9ja runs headphone parties: three DJs, three channels, and every guest picks their own. The new site has to show that choice.',
+    brief: 'I was part-time design lead for Silent Party 9ja, a silent-disco events brand in Nigeria, from 2018 to February 2023, and in 2026 I designed its new identity and booking site.',
+    challenge: 'The new site had to show that each guest picks their own channel.',
     audience: 'Partygoers, and the people booking a party.',
     made: [
       'Visual identity and promotional materials, from 2018 to February 2023, as part-time design lead.',
@@ -195,50 +195,6 @@ export const PROJECTS: Project[] = [
       { src: '/work/bshive-board.jpg', alt: "The B's Hive letterhead on a stone desk beside a room key and a pen", ratio: '16 / 10', span: 2 },
       { src: '/work/bshive-letterhead.jpg', alt: "The B's Hive letterhead with logo, watermark and address footer", ratio: '210 / 297', fit: 'contain', span: 2 },
     ],
-  },
-  {
-    slug: 'the-signal',
-    home: true,
-    title: 'The Signal',
-    discipline: 'Publication design, data figures',
-    years: '2026',
-    role: 'Designer and editor',
-    summary: 'A masthead, issue system and data figures for a publication on retail crime.',
-    brief: 'Design the masthead, issue system and data figures for The Signal, a publication that reviews retail security claims against the evidence.',
-    challenge: 'It had to look like something that checks its facts, and it carries a corrections policy that stays on the record.',
-    made: [
-      'A newspaper masthead',
-      'Numbered issues, with a back-of-book index',
-      'Figures drawn from the sourced data in each piece',
-    ],
-    process: 'A white ground, one red and a newspaper masthead keep it looking like a record. The corrections policy shaped the layout as much as the type did.',
-    // Tokens are The Signal's own, measured in signalRed.ts: ink on white 18.58,
-    // red on white 5.33, white on red 5.33.
-    world: {
-      theme: { ground: '#FFFFFF', ink: '#111318', accent: '#D8001F', onAccent: '#FFFFFF' },
-      statement: 'It had to look like something that checks its facts.',
-      hero: 'screen',
-      boards: [
-        { kind: 'palette', swatches: [
-          { name: 'Ground', hex: '#FFFFFF', text: '#111318' },
-          { name: 'Ink', hex: '#111318', text: '#FFFFFF' },
-          { name: 'Red', hex: '#D8001F', text: '#FFFFFF' },
-        ] },
-        { kind: 'video', src: '/work/signal-live.mp4', poster: '/work/signal-live-poster.jpg', alt: 'A recording of mykei.io/signal scrolling from the red masthead through the cover story and the article columns' },
-        { kind: 'pair', ratio: '16 / 10', shots: [
-          { src: '/work/signal-well.jpg', alt: 'The Signal article grid, set in columns like a newspaper', ratio: '16 / 10' },
-          { src: '/work/signal-index.jpg', alt: 'The Signal back-of-book index of every issue', ratio: '16 / 10' },
-        ] },
-        { kind: 'band', text: 'Corrections stay on the record.' },
-      ],
-    },
-    cover: { src: '/work/signal-screen.jpg', alt: 'The Signal front page with a red masthead and cover story', ratio: '16 / 9' },
-    shots: [
-      { src: '/work/signal-well.jpg', alt: 'The Signal article grid, set in columns like a newspaper', ratio: '16 / 10' },
-      { src: '/work/signal-index.jpg', alt: 'The Signal back-of-book index of every issue', ratio: '16 / 10' },
-      { src: '/work/signal-mobile.jpg', alt: 'The Signal on a phone', ratio: '4 / 5', fit: 'contain' },
-    ],
-    link: { href: 'https://mykei.io/signal', label: 'mykei.io/signal' },
   },
 ]
 
