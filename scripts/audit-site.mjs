@@ -58,13 +58,16 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot
 { const h = fs.readFileSync(path.join(dist, '_headers'), 'utf8'); log(/Content-Security-Policy/.test(h) && /Strict-Transport-Security/.test(h) && /X-Content-Type-Options/.test(h), 'Security headers file present (CSP, HSTS, nosniff)'); log(!/\/\*\s+\/index\.html\s+200/.test(fs.readFileSync(path.join(dist, '_redirects'), 'utf8')), 'No catch-all rewrite (unknown URLs return a real 404)') }
 
 // 16 Guardrails: strings that must never appear on the public site
-{ const banned = /ADN-1|Active Deterrence|Aboladale|Eseme(?!a)|fundrais|freelance|hire me|available for|open to work|small businesses|privacy@mykei|Drag across the name|now and then|still design|occasional|Contact me/i
+{ const banned = /ADN-1|Active Deterrence|Aboladale|Eseme(?!a)|fundrais|freelance|hire me|available for|open to work|small businesses|privacy@mykei|Drag across the name|now and then|still design|occasional|Contact me|belongs to the brand|brand owns this|saved screenshots|recorded live|So far that has/i
   const hits = []
   const scan = (name, text) => { const m = text.match(banned); if (m) hits.push(`${name}: ${m[0]}`) }
   for (const u of all) scan(u, html[u])
   for (const f of ['llms.txt', 'robots.txt', 'sitemap.xml', 'site.webmanifest']) scan(f, fs.readFileSync(path.join(dist, f), 'utf8'))
   log(hits.length === 0, 'No banned strings (ADN-1, Active Deterrence, Aboladale, Eseme typo, fundraising, freelance or hire-me wording, small-business pitch, old privacy inbox, the removed caption)', hits.slice(0, 4).join('; '))
   log(/name="robots" content="noindex, follow"/.test(html['/blog']), 'Blog is noindex until it has posts') }
+
+// 17 The name label above the E must be styled (it is drawn in the browser, so only the built CSS can be checked)
+{ const css = fs.readdirSync(path.join(dist, 'assets')).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dist, 'assets', f), 'utf8')).join(''); log(/\.sx-gw-tag\s*\{[^}]*position:\s*absolute/.test(css), 'The small name label above the E has its style in the built CSS') }
 
 console.log(out.join('\n'))
 console.log(`\n${out.filter(l => l.startsWith('PASS')).length} passed, ${fails.length} failed`)

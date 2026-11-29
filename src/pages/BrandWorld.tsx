@@ -56,7 +56,7 @@ function LiveVideo({ b, t }: { b: Extract<Board, { kind: 'video' }>; t: Theme })
       <video ref={ref} src={b.src} poster={b.poster} muted loop playsInline preload="none" aria-label={b.alt}
         style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover', objectPosition: 'top', background: t.ink }} />
       <div className="bw-vcap" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginTop: 16, flexWrap: 'wrap' }}>
-        <p style={{ font: '400 clamp(16px, 1.3vw, 18px)/1.4 var(--font-sans)', color: t.ink }}>{b.caption}</p>
+        {b.caption && <p style={{ font: '400 clamp(16px, 1.3vw, 18px)/1.4 var(--font-sans)', color: t.ink }}>{b.caption}</p>}
         <button type="button" onClick={toggle} className="bw-btn">{playing ? 'Pause' : 'Play'}</button>
       </div>
     </div>
@@ -100,7 +100,7 @@ function BoardView({ b, t }: { b: Board; t: Theme }) {
                   style={{ height: 'clamp(280px, 42vw, 560px)', width: 'auto', maxWidth: 'none', flex: 'none', scrollSnapAlign: 'start' }} />
               ))}
             </div>
-            <p style={{ font: '400 clamp(15px, 1.2vw, 17px)/1.4 var(--font-sans)', marginTop: 14 }}>{b.caption}</p>
+            {b.caption && <p style={{ font: '400 clamp(15px, 1.2vw, 17px)/1.4 var(--font-sans)', marginTop: 14 }}>{b.caption}</p>}
           </div>
         </Reveal>
       )
@@ -136,7 +136,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   )
   const nav = (
     <nav aria-label="Primary" style={{ position: 'absolute', [FLIP ? 'left' : 'right']: 'clamp(16px, 2.2vw, 32px)', top: 14, display: 'grid', justifyItems: 'start' }}>
-      {[['Work', '/work'], ['Blog', '/blog'], ['About', '/about']].map(([label, to]) => (
+      {[['Home', '/'], ['Work', '/work'], ['Blog', '/blog'], ['About', '/about']].map(([label, to]) => (
         <Link key={to} to={to} className="bw-nav" style={{ font: "800 16px/24px var(--font-sans)", textTransform: 'uppercase' }}>{label}</Link>
       ))}
       <a href="mailto:hello@michaelesema.com" className="bw-nav" style={{ font: "800 16px/24px var(--font-sans)", textTransform: 'uppercase' }}>Contact</a>
@@ -145,7 +145,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
 
   return (
     <div className={FLIP ? 'bw bw-flip' : 'bw'} style={{ background: t.ground, color: t.ink, minHeight: '100dvh' }}>
-      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 120, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}cc, transparent)` }}>
+      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 150, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}cc, transparent)` }}>
         {FLIP ? <>{nav}{mark}</> : <>{mark}{nav}</>}
       </header>
 
@@ -175,12 +175,6 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
           </div>
         </section>
         )}
-        {w.hero === 'scene' && (
-          <p className="wrap" style={{ font: '400 clamp(15px, 1.2vw, 17px)/1.4 var(--font-sans)', padding: '14px clamp(20px, 4.5vw, 64px) 0', color: t.ink }}>
-            The scene is a mock-up: the artwork is mine, the setting is generated.
-          </p>
-        )}
-
         <section aria-label="Overview" className="wrap bw-over" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', columnGap: 'clamp(16px, 2vw, 32px)', rowGap: 40, padding: 'clamp(64px, 10vw, 160px) clamp(20px, 4.5vw, 64px)' }}>
           <nav aria-label="Breadcrumb" style={{ gridColumn: '1 / -1', font: '500 15px/1.4 var(--font-sans)' }}>
             <ol style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none' }}>

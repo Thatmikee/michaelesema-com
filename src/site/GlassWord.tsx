@@ -49,9 +49,16 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null
 }
 
-type Props = { lines: string[]; auto?: boolean; align?: 'left' | 'right'; onInteract?: () => void }
+// The golden ratio. The label is the height of the first letter divided by PHI to the fifth,
+// and it sits PHI cubed smaller than itself above the letter, so it is tied to the letter at
+// every size. Its baseline is about 0.82 of its font size from the top of its box.
+const PHI = 1.618033988749895
+const tagLayout = (capCss: number) => { const size = Math.max(12, capCss / PHI ** 5); return { size, gap: size / PHI ** 3, baseline: 0.82 * size } }
 
-export default function GlassWord({ lines, auto = false, align = 'left', onInteract }: Props) {
+// `tag` is a small label set just above the first letter (on Home it is "Michael" over the E).
+type Props = { lines: string[]; auto?: boolean; align?: 'left' | 'right'; tag?: string; onInteract?: () => void }
+
+export default function GlassWord({ lines, auto = false, align = 'left', tag, onInteract }: Props) {
   const wrap = useRef<HTMLSpanElement>(null)
   const cv = useRef<HTMLCanvasElement>(null)
   const reduce = useReducedMotion()
@@ -59,6 +66,7 @@ export default function GlassWord({ lines, auto = false, align = 'left', onInter
   const [fs, setFs] = useState<number | null>(null)
   const [h, setH] = useState<number | null>(null)
   const [mounted, setMounted] = useState(false)
+  const [tagPos, setTagPos] = useState<{ left: number; top: number; size: number } | null>(null)
   const key = lines.join('|')
   const interact = useRef(onInteract)
   useEffect(() => { interact.current = onInteract }, [onInteract])
@@ -171,6 +179,17 @@ export default function GlassWord({ lines, auto = false, align = 'left', onInter
       ctx.textBaseline = 'alphabetic'
       ctx.textAlign = align === 'right' ? 'right' : 'left'
       textLines.forEach((l, i) => ctx.fillText(l, align === 'right' ? st.W : 0, size * dpr * (0.84 + lead * i)))
+      if (tag) {
+        // Where the glass draws the first letter: its left edge and the top of its capital.
+        // Measure left-aligned: with right alignment the browser reports distances from the right edge.
+        ctx.textAlign = 'left'
+        const lineW = ctx.measureText(textLines[0]).width
+        const first = ctx.measureText(textLines[0].charAt(0))
+        const x0 = align === 'right' ? st.W - lineW : 0
+        const capCss = first.actualBoundingBoxAscent / dpr
+        const t = tagLayout(capCss)
+        setTagPos({ left: (x0 - first.actualBoundingBoxLeft) / dpr, top: size * 0.84 - capCss - t.gap - t.baseline, size: t.size })
+      }
       canvas.width = st.W
       canvas.height = st.H
       canvas.style.height = `${cssH}px`
@@ -233,7 +252,38 @@ export default function GlassWord({ lines, auto = false, align = 'left', onInter
       canvas.removeEventListener('pointerup', onLeave)
       if (tex) gl.deleteTexture(tex)
     }
-  }, [reduce, key, auto, mounted, align])
+  }, [reduce, key, auto, mounted, align, tag])
+
+  // Plain-text fallback (no WebGL, reduced motion): place the tag from the page text's first
+  // letter, measured at its real left edge and capital top. With the glass live, build() does it.
+  useEffect(() => {
+    if (!tag || !mounted || live) return // while the glass is live it places the tag itself
+    const wrapEl = wrap.current
+    if (!wrapEl) return
+    let dead = false
+    const place = () => {
+      const span = wrapEl.querySelector('.sx-gw-txt span')
+      const node = span && span.firstChild
+      if (!span || !node || !node.textContent) return
+      const cs = getComputedStyle(span)
+      const range = document.createRange()
+      range.setStart(node, 0)
+      range.setEnd(node, 1)
+      const r = range.getBoundingClientRect()
+      const w = wrapEl.getBoundingClientRect()
+      const ctx = document.createElement('canvas').getContext('2d')
+      if (!ctx || r.width === 0) return
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+      const m = ctx.measureText(node.textContent.charAt(0))
+      const baseline = r.top + m.fontBoundingBoxAscent
+      const t = tagLayout(m.actualBoundingBoxAscent)
+      if (!dead) setTagPos({ left: r.left - w.left - m.actualBoundingBoxLeft, top: baseline - m.actualBoundingBoxAscent - w.top - t.gap - t.baseline, size: t.size })
+    }
+    void document.fonts.ready.then(place)
+    const ro = new ResizeObserver(place)
+    ro.observe(wrapEl)
+    return () => { dead = true; ro.disconnect() }
+  }, [tag, mounted, live, fs, h, align, key])
 
   const longest = Math.max(...lines.map(l => l.length))
   return (
@@ -242,6 +292,7 @@ export default function GlassWord({ lines, auto = false, align = 'left', onInter
         {lines.map((l, i) => <span key={l}>{l}{i < lines.length - 1 ? <br /> : null}</span>)}
       </span>
       {mounted && !reduce && <canvas ref={cv} className="sx-gw-cv" aria-hidden="true" />}
+      {tag && tagPos && <span className="sx-gw-tag" aria-hidden="true" style={{ left: tagPos.left, top: tagPos.top, fontSize: tagPos.size }}>{tag}</span>}
     </span>
   )
 }
