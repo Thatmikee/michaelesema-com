@@ -12,7 +12,7 @@ const out = []
 const fails = []
 const log = (ok, item, detail = '') => { out.push(`${ok ? 'PASS' : 'FAIL'}  ${item}${detail ? '  ' + detail : ''}`); if (!ok) fails.push(item) }
 
-const pages = ['/', '/work', '/blog', '/about', '/privacy', '/work/sarah-bellus', '/work/silent-party-9ja', '/work/bs-hive', '/work/the-signal', '/work/mykei']
+const pages = ['/', '/work', '/blog', '/about', '/privacy', '/work/sarah-bellus', '/work/silent-party-9ja', '/work/bs-hive']
 const file = u => path.join(dist, u === '/' ? 'index.html' : `${u.slice(1)}.html`)
 const html = Object.fromEntries(pages.map(u => [u, fs.readFileSync(file(u), 'utf8')]))
 html['/404'] = fs.readFileSync(path.join(dist, '404.html'), 'utf8')
@@ -50,6 +50,8 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot
 { const maps = []; const walk = d => fs.readdirSync(d, { withFileTypes: true }).forEach(e => { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith('.map')) maps.push(p) }); walk(dist); const refs = fs.readdirSync(path.join(dist, 'assets')).filter(f => /\.(js|css)$/.test(f)).filter(f => /sourceMappingURL/.test(fs.readFileSync(path.join(dist, 'assets', f), 'utf8'))); log(maps.length === 0 && refs.length === 0, 'No production source maps', `${maps.length} map files, ${refs.length} references`) }
 // 12 robots, sitemap, llms
 { const r = fs.readFileSync(path.join(dist, 'robots.txt'), 'utf8'); log(/Sitemap: https:\/\/michaelesema\.com\/sitemap\.xml/.test(r) && !/Disallow: \/\s*$/m.test(r), 'robots.txt allows crawling and names the sitemap'); const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8'); const locs = tag(sm, /<loc>([^<]*)<\/loc>/g); const expect = pages.filter(u => u !== '/blog').map(u => u === '/' ? `${SITE}/` : `${SITE}${u}`); log(locs.length === expect.length && expect.every(e => locs.includes(e)), 'sitemap.xml lists every indexable page and nothing else (Blog is noindex, so it is left out)', `${locs.length} urls`); log(tag(sm, /<lastmod>([^<]*)<\/lastmod>/g).every(d => /^\d{4}-\d{2}-\d{2}$/.test(d)), 'sitemap dates are valid'); const l = fs.existsSync(path.join(dist, 'llms.txt')); log(l && pages.filter(u => u !== '/privacy' && u !== '/blog').every(u => fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8').includes(u === '/' ? 'michaelesema.com/ ' : `michaelesema.com${u}`)), 'llms.txt exists and lists the pages'); log(/rel="alternate" type="text\/plain" href="https:\/\/michaelesema\.com\/llms\.txt"/.test(html['/']), 'llms.txt is linked from the home page head') }
+// 12b The sitemap is valid XML (a stray tag once slipped past the checks above)
+{ const sm = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8'); const o = (sm.match(/<url>/g) || []).length, c = (sm.match(/<\/url>/g) || []).length, l = (sm.match(/<loc>/g) || []).length; log(o === c && o === l && o > 0, 'sitemap.xml is well formed (every <url> is closed and has one <loc>)', `${o} open, ${c} closed, ${l} loc`) }
 // 13 Favicons and manifest
 { const need = ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest']; const miss = need.filter(f => !fs.existsSync(path.join(dist, f))); log(miss.length === 0, 'Favicon set: ico, svg, apple-touch-icon, manifest', 'missing: ' + miss.join(' ')); const hasLinks = /rel="icon"[^>]*favicon\.ico|href="\/favicon\.ico"/.test(html['/']) && /rel="apple-touch-icon"[^>]*apple-touch-icon\.png/.test(html['/']) && /rel="manifest"/.test(html['/']); log(hasLinks, 'Favicon, touch icon and manifest linked in every page head') }
 // 14 Bundles
@@ -58,13 +60,19 @@ const dec = s => s.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot
 { const h = fs.readFileSync(path.join(dist, '_headers'), 'utf8'); log(/Content-Security-Policy/.test(h) && /Strict-Transport-Security/.test(h) && /X-Content-Type-Options/.test(h), 'Security headers file present (CSP, HSTS, nosniff)'); log(!/\/\*\s+\/index\.html\s+200/.test(fs.readFileSync(path.join(dist, '_redirects'), 'utf8')), 'No catch-all rewrite (unknown URLs return a real 404)') }
 
 // 16 Guardrails: strings that must never appear on the public site
-{ const banned = /ADN-1|Active Deterrence|Aboladale|Eseme(?!a)|fundrais|freelance|hire me|available for|open to work|small businesses|privacy@mykei|Drag across the name/i
+{ const localFile = path.resolve('scripts', 'banned.local.txt') // private patterns (a person's surname, an old inbox) stay out of the public repo
+  const local = fs.existsSync(localFile) ? fs.readFileSync(localFile, 'utf8').split('\n').map(l => l.trim()).filter(Boolean) : []
+  const base = 'ADN-1|Active Deterrence|Eseme(?!a)|fundrais|freelance|hire me|available for|open to work|small businesses|mykei\\.io|Drag across the name|now and then|still design|occasional|Contact me|belongs to the brand|brand owns this|saved screenshots|recorded live|So far that has'
+  const banned = new RegExp([base, ...local].join('|'), 'i')
   const hits = []
   const scan = (name, text) => { const m = text.match(banned); if (m) hits.push(`${name}: ${m[0]}`) }
   for (const u of all) scan(u, html[u])
   for (const f of ['llms.txt', 'robots.txt', 'sitemap.xml', 'site.webmanifest']) scan(f, fs.readFileSync(path.join(dist, f), 'utf8'))
-  log(hits.length === 0, 'No banned strings (ADN-1, Active Deterrence, Aboladale, Eseme typo, fundraising, freelance or hire-me wording, small-business pitch, old privacy inbox, the removed caption)', hits.slice(0, 4).join('; '))
+  log(hits.length === 0, 'No banned strings (ADN-1, Active Deterrence, Eseme typo, fundraising, freelance or hire-me wording, small-business pitch, old privacy inbox, the removed caption)', hits.slice(0, 4).join('; '))
   log(/name="robots" content="noindex, follow"/.test(html['/blog']), 'Blog is noindex until it has posts') }
+
+// 17 The name label above the E must be styled (it is drawn in the browser, so only the built CSS can be checked)
+{ const css = fs.readdirSync(path.join(dist, 'assets')).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dist, 'assets', f), 'utf8')).join(''); log(/\.sx-gw-tag\s*\{[^}]*position:\s*absolute/.test(css), 'The small name label above the E has its style in the built CSS') }
 
 console.log(out.join('\n'))
 console.log(`\n${out.filter(l => l.startsWith('PASS')).length} passed, ${fails.length} failed`)

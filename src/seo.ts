@@ -48,7 +48,7 @@ const PERSON = {
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'BSc (Hons) Accounting', dateCreated: '2018', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Benson Idahosa University' } },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Lean Six Sigma', dateCreated: '2025' },
   ],
-  sameAs: ['https://www.linkedin.com/in/michaelesema', 'https://github.com/Thatmikee', 'https://linktr.ee/mikeyesema'],
+  sameAs: ['https://www.linkedin.com/in/michaelesema'],
 }
 
 const CTX = 'https://schema.org'

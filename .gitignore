@@ -27,3 +27,8 @@ dist-ssr
 .netlify
 tasks/
 dist-server
+
+# Local scratch: browser captures, the Pages emulator, and private audit patterns
+.playwright-mcp/
+.wrangler/
+scripts/banned.local.txt
