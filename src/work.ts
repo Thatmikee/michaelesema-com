@@ -131,6 +131,9 @@ export const PROJECTS: Project[] = [
           { src: '/work/sp-mobile.jpg', alt: 'The Silent Party 9ja site on a phone', ratio: '4 / 5', fit: 'contain' },
         ] },
         { kind: 'flyers', shots: [
+          { src: '/work/sp-abuja-silent-disco.jpg', alt: 'Abuja Silent Disco flyer, 17 February, 5pm: a bearded man in mirrored sunglasses and cream headphones against a coral and violet gradient, with neon lightning bolts and glowing headphone rings', ratio: '830 / 1080' },
+          { src: '/work/sp-lagos-in-house-2020.jpg', alt: 'Lagos Silent Party, In House Edition, 8 August 2020, 9pm: bold grey lettering inside a colourful hand-drawn headphone arch topped with Lagos landmarks', ratio: '1 / 1' },
+          { src: '/work/sp-in-house-edition.jpg', alt: 'Silent Party 9ja, In House Edition: yellow neon lettering over a magenta club blur, with a smiling woman in headphones and the line An all headphones party', ratio: '1 / 1' },
           { src: '/work/sp-silent-cinema-2022.jpg', alt: 'Silent Cinema, Silent Party flyer dated 20 August 2022: glowing white lettering over a red cinema with popcorn and sponsor logos', ratio: '1 / 1' },
           { src: '/work/sp-silent-disco-2025.jpg', alt: 'Silent Disco, an all headphones party, 13 September 2025: bold white lettering in a frame over dark teal swirls, gold inflatable rings and a pink and purple headphone', ratio: '1 / 1' },
         ] },
