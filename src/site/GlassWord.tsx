@@ -25,7 +25,7 @@ void main(){
   float dist = length(d);
   float w = smoothstep(uR, 0.0, dist) * uStr;
   float row = floor(px.y / (3.0 * uS));
-  float jit = hash(row + floor(uTime * 22.0)) - 0.5;
+  float jit = hash(row + floor(uTime * 24.0)) - 0.5;
   float wave = 0.5 * sin(px.y / uS * 0.05 + uTime * 5.0) + 0.5 * sin(px.y / uS * 0.12 - uTime * 7.3);
   float shear = (px.y - uMouse.y) * 0.36;
   float dx = w * (wave * 13.0 * uS + jit * 4.0 * uS + shear);
@@ -288,7 +288,7 @@ export default function GlassWord({ lines, auto = false, align = 'left', tag, on
   const longest = Math.max(...lines.map(l => l.length))
   return (
     <span ref={wrap} className="sx-gw" aria-hidden="true" style={h ? { height: h } : undefined}>
-      <span className={`sx-gw-txt${live ? ' on' : ''}`} style={fs ? { fontSize: fs, lineHeight: lines.length > 1 ? 0.98 : 1.12, textAlign: align } : { fontSize: `min(calc((100vw - 32px) / ${(longest * 0.5).toFixed(2)}), 44dvh)`, textAlign: align }}>
+      <span className={`sx-gw-txt${live ? ' on' : ''}`} style={fs ? { fontSize: fs, lineHeight: lines.length > 1 ? 0.98 : 1.12, textAlign: align } : { fontSize: `min(calc((100vw - 32px) / ${(longest * 0.5).toFixed(2)}), 44svh)`, textAlign: align }}>
         {lines.map((l, i) => <span key={l}>{l}{i < lines.length - 1 ? <br /> : null}</span>)}
       </span>
       {mounted && !reduce && <canvas ref={cv} className="sx-gw-cv" aria-hidden="true" />}

@@ -18,10 +18,10 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     color-scheme: light;
-    background: #fafafa;
+    background: var(--sx-snow);
   }
 
-  body { background: #fafafa; color: #111111; font-family: var(--font-sans); overflow-x: hidden; }
+  body { background: var(--sx-snow); color: var(--sx-ink); font-family: var(--font-sans); overflow-x: hidden; }
 
   img, video { display: block; max-width: 100%; }
 }

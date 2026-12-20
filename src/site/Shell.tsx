@@ -84,7 +84,7 @@ export default function Shell({ children }: { children: ReactNode }) {
       if (location !== shown) setShown(location)
       return
     }
-    if (prefersReduced()) { setShown(location); window.scrollTo(0, 0); return }
+    if (prefersReduced()) { setShown(location); window.scrollTo(0, 0); setTimeout(() => document.getElementById('sx-main')?.focus({ preventScroll: true }), 0); return }
     setPhase('cover')
     const swap = setTimeout(() => {
       setShown(location)
