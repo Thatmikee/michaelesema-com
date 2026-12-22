@@ -145,7 +145,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
 
   return (
     <div className={FLIP ? 'bw bw-flip' : 'bw'} style={{ background: t.ground, color: t.ink, minHeight: '100svh' }}>
-      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 170, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}f0 0%, ${t.ground}d1 40%, ${t.ground}99 62%, ${t.ground}4d 80%, ${t.ground}1a 92%, ${t.ground}00 100%)` }}>
+      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 170, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}f0 0%, ${t.ground}d1 40%, ${t.ground}a6 62%, ${t.ground}4d 80%, ${t.ground}1a 92%, ${t.ground}00 100%)` }}>
         {FLIP ? <>{nav}{mark}</> : <>{mark}{nav}</>}
       </header>
 
@@ -162,7 +162,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
             </div>
           </section>
         ) : (
-        <section aria-label={p.title} style={{ position: 'relative', minHeight: 'min(100svh, 980px)', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+        <section aria-label={p.title} style={{ position: 'relative', minHeight: 'min(100svh, 980px)', paddingTop: 170, display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
           <img src={p.cover.src} alt={p.cover.alt} className="bw-zoom" fetchPriority="high" decoding="async"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: `linear-gradient(to top, ${t.ground} 8%, ${t.ground}d9 30%, ${t.ground}66 52%, ${t.ground}00 74%)` }} />

@@ -179,6 +179,7 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
   .sx-nav { display: flex; gap: 22px; top: 12px; }
   .sx-top { padding-top: 64px; }
 }
+@media (max-height: 600px) and (max-width: 400px) { .sx-nav { gap: 12px; } }
 /* Project pages: entrances are CSS too. Boards fade up as they scroll into view where
    the browser supports scroll-driven animation, and simply show everywhere else. */
 @keyframes bw-rise { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: none; } }
