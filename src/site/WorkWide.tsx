@@ -21,7 +21,7 @@ export default function WorkWide() {
   const p = PROJECTS[active]
   return (
     <MotionConfig reducedMotion="user">
-      <section ref={ref} className="sx-work" style={{ height: `${n * 100}dvh` }}>
+      <section ref={ref} className="sx-work" style={{ height: `${n * 100}svh` }}>
         <div className="sx-stage">
           <div className="sx-num" aria-hidden="true">
             <AnimatePresence mode="popLayout" initial={false}>

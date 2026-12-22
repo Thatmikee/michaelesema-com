@@ -83,7 +83,7 @@ function BoardView({ b, t }: { b: Board; t: Theme }) {
             {b.swatches.map(s => (
               <div key={s.hex} style={{ background: s.hex, color: s.text, padding: 'clamp(28px, 4vw, 56px)', minHeight: 'clamp(220px, 28vw, 380px)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end' }}>
                 <p style={{ font: '500 clamp(28px, 3.6vw, 52px)/1 var(--sx-display)', letterSpacing: '-0.01em' }}>{s.name}</p>
-                <p style={{ font: '500 clamp(16px, 1.3vw, 18px)/1.4 var(--font-sans)', marginTop: 8 }}>{s.hex}</p>
+                <p style={{ font: '500 clamp(16px, 1.3vw, 18px)/1.4 var(--font-sans)', marginTop: 8, fontVariantNumeric: 'slashed-zero' }}>{s.hex}</p>
               </div>
             ))}
           </div>
@@ -132,10 +132,10 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   // The links sit on the left when the corners are swapped, so they come first in the code
   // and Tab follows what the eye sees.
   const mark = (
-    <Link to="/" aria-label="Michael Esema, home" style={{ position: 'absolute', ...(FLIP ? { right: 18 } : { left: 18 }), top: 18, width: 22, height: 22, display: 'block' }}><Mark onDark={dark} /></Link>
+    <Link to="/" aria-label="Michael Esema, home" style={{ position: 'absolute', ...(FLIP ? { right: 'var(--sx-gutter)' } : { left: 'var(--sx-gutter)' }), top: 18, width: 22, height: 22, display: 'block' }}><Mark onDark={dark} /></Link>
   )
   const nav = (
-    <nav aria-label="Primary" style={{ position: 'absolute', [FLIP ? 'left' : 'right']: 'clamp(16px, 2.2vw, 32px)', top: 14, display: 'grid', justifyItems: 'start' }}>
+    <nav aria-label="Primary" style={{ position: 'absolute', [FLIP ? 'left' : 'right']: 'var(--sx-gutter)', top: 14, display: 'grid', justifyItems: 'start' }}>
       {[['Home', '/'], ['Work', '/work'], ['About', '/about']].map(([label, to]) => (
         <Link key={to} to={to} className="bw-nav" style={{ font: "800 16px/24px var(--font-sans)", textTransform: 'uppercase' }}>{label}</Link>
       ))}
@@ -144,15 +144,15 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   )
 
   return (
-    <div className={FLIP ? 'bw bw-flip' : 'bw'} style={{ background: t.ground, color: t.ink, minHeight: '100dvh' }}>
-      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 170, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}f0 0%, ${t.ground}d1 55%, ${t.ground}00 100%)` }}>
+    <div className={FLIP ? 'bw bw-flip' : 'bw'} style={{ background: t.ground, color: t.ink, minHeight: '100svh' }}>
+      <header style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 170, zIndex: 50, background: `linear-gradient(to bottom, ${t.ground}f0 0%, ${t.ground}d1 40%, ${t.ground}a6 62%, ${t.ground}4d 80%, ${t.ground}1a 92%, ${t.ground}00 100%)` }}>
         {FLIP ? <>{nav}{mark}</> : <>{mark}{nav}</>}
       </header>
 
-      <main id="main-content" tabIndex={-1}>
+      <main id="sx-main" tabIndex={-1} className="sx-main">
         {w.hero === 'screen' ? (
           <section aria-label={p.title} style={{ paddingTop: 72 }}>
-            <img src={p.cover.src} alt={p.cover.alt} fetchPriority="high" decoding="async" style={{ width: '100%', height: 'auto', maxHeight: '72dvh', aspectRatio: p.cover.ratio, objectFit: 'cover', objectPosition: 'top' }} />
+            <img src={p.cover.src} alt={p.cover.alt} fetchPriority="high" decoding="async" style={{ width: '100%', height: 'auto', maxHeight: '72svh', aspectRatio: p.cover.ratio, objectFit: 'cover', objectPosition: 'top' }} />
             <div className="wrap" style={{ padding: 'clamp(40px, 6vw, 96px) clamp(20px, 4.5vw, 64px) 0' }}>
               <h1 className="bw-rise"
                 style={{ font: `500 ${titleSize}/0.88 var(--sx-display)`, letterSpacing: '-0.02em', color: t.ink }}>
@@ -162,7 +162,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
             </div>
           </section>
         ) : (
-        <section aria-label={p.title} style={{ position: 'relative', minHeight: 'min(100dvh, 980px)', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+        <section aria-label={p.title} style={{ position: 'relative', minHeight: 'min(100svh, 980px)', paddingTop: 170, display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
           <img src={p.cover.src} alt={p.cover.alt} className="bw-zoom" fetchPriority="high" decoding="async"
             style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }} />
           <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: `linear-gradient(to top, ${t.ground} 8%, ${t.ground}d9 30%, ${t.ground}66 52%, ${t.ground}00 74%)` }} />

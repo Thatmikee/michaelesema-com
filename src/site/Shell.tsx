@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode, useRef } from 'react'
 import { Link, NavLink, Routes, useLocation } from 'react-router-dom'
 import Mark from './Mark'
 import { PROJECTS } from '../work'
@@ -33,7 +33,7 @@ function Chrome() {
   const nav = (
     <nav className="sx-nav" aria-label="Primary">
       <NavLink to="/" end>Home</NavLink>
-      <NavLink to="/work">Work</NavLink>
+      <NavLink to="/work" end>Work</NavLink>
       <NavLink to="/about">About</NavLink>
       <a href="mailto:hello@michaelesema.com">Contact</a>
     </nav>
@@ -79,9 +79,18 @@ export default function Shell({ children }: { children: ReactNode }) {
     setIntro(true)
   }, [])
 
+  // Move focus once the new page is really in the document, whichever way it arrived.
+  const focused = useRef(shown.pathname)
+  useEffect(() => {
+    if (focused.current === shown.pathname) return
+    focused.current = shown.pathname
+    document.getElementById('sx-main')?.focus({ preventScroll: true })
+  }, [shown.pathname])
+
   useEffect(() => {
     if (location.pathname === shown.pathname) {
       if (location !== shown) setShown(location)
+      setPhase('idle')
       return
     }
     if (prefersReduced()) { setShown(location); window.scrollTo(0, 0); return }
@@ -90,7 +99,6 @@ export default function Shell({ children }: { children: ReactNode }) {
       setShown(location)
       window.scrollTo(0, 0)
       setPhase('reveal')
-      setTimeout(() => document.getElementById('sx-main')?.focus({ preventScroll: true }), 80)
     }, 420)
     const done = setTimeout(() => setPhase('idle'), 860)
     return () => { clearTimeout(swap); clearTimeout(done) }

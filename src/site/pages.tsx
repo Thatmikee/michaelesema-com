@@ -156,9 +156,9 @@ export function About() {
       </section>
       <section className="sx-row"><h2 className="sx-label">Contact</h2>
         <div className="sx-prose">
-          <p><a href="mailto:hello@michaelesema.com">hello@michaelesema.com</a></p>
-          <p><a href="https://www.linkedin.com/in/michaelesema" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
-          <p><Link to="/privacy">Privacy</Link></p>
+          <p><a className="sx-link" href="mailto:hello@michaelesema.com">hello@michaelesema.com</a></p>
+          <p><a className="sx-link" href="https://www.linkedin.com/in/michaelesema" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+          <p><Link className="sx-link" to="/privacy">Privacy</Link></p>
         </div>
       </section>
     </main>
