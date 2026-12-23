@@ -1,7 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import Crumbs from '../site/Crumbs'
 
-// Policy wording as published; contact address and date updated 28 November 2026.
+// Policy wording as published; contact address updated 28 November 2026, session storage line added 22 December 2026.
 const SECTIONS = [
   {
     heading: 'Who this is',
@@ -21,7 +21,7 @@ const SECTIONS = [
   },
   {
     heading: 'Cookies',
-    body: 'This site sets no analytics or marketing cookies. Strictly necessary cookies may be set by Cloudflare to deliver and secure the service. You can manage or delete cookies through your browser settings at any time.',
+    body: 'This site sets no analytics or marketing cookies. Strictly necessary cookies may be set by Cloudflare to deliver and secure the service. You can manage or delete cookies through your browser settings at any time. The site keeps one small flag in your browser\'s session storage so the opening animation plays once per visit. It holds no personal data and is removed when you close the tab.',
   },
   {
     heading: 'Changes',
@@ -41,7 +41,7 @@ export default function PrivacyPage() {
       </Helmet>
       <Crumbs here="Privacy and cookies" />
       <h1 className="sx-page-title">Privacy &amp; Cookies</h1>
-      <p className="sx-meta">Last updated: 28 November 2026</p>
+      <p className="sx-meta">Last updated: 22 December 2026</p>
       {SECTIONS.map(({ heading, body }) => (
         <section key={heading} className="sx-row">
           <h2 className="sx-label">{heading}</h2>
