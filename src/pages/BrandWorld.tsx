@@ -104,6 +104,27 @@ function BoardView({ b, t }: { b: Board; t: Theme }) {
           </div>
         </Reveal>
       )
+    case 'set':
+      // Only the pictures rise in. The label stays at full strength so its text never fades.
+      return (
+        <section aria-label={b.title} className="wrap bw-set">
+          <div className="bw-set-text">
+            <h2>{b.title}</h2>
+            <p>{b.text}</p>
+            {b.link && <p><Link to={b.link.to} className="bw-link">{b.link.label}</Link></p>}
+          </div>
+          <ul className="bw-tiles bw-board">
+            {b.pieces.map(s => (
+              <li key={s.src} className="bw-tile">
+                <picture>
+                  <source srcSet={s.webp} type="image/webp" />
+                  <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
+                </picture>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
     case 'video':
       return <LiveVideo b={b} t={t} />
     case 'band':
@@ -122,8 +143,10 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   const dark = parseInt(t.ground.slice(1, 3), 16) < 100
   // Long names get a smaller title so they do not bury the picture behind them.
   const titleSize = p.title.length > 18 ? 'clamp(48px, 10vw, 168px)' : 'clamp(52px, 14.5vw, 240px)'
-  const facts: [string, string][] = [['Role', p.role], ['Discipline', p.discipline], ['Years', p.years]]
+  const facts = ([['Role', p.role], ['Discipline', p.discipline], ['Years', p.years]] as [string, string | undefined][]).filter((f): f is [string, string] => Boolean(f[1]))
   const sections = ([
+    ['The challenge', p.challenge],
+    ['Who it was for', p.audience],
     ['What I made', p.made],
     ['How I worked', p.process],
     ['The result', p.outcome],
@@ -150,7 +173,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
       </header>
 
       <main id="sx-main" tabIndex={-1} className="sx-main">
-        {w.hero === 'screen' ? (
+        {w.hero === 'plain' ? null : w.hero === 'screen' ? (
           <section aria-label={p.title} style={{ paddingTop: 72 }}>
             <img src={p.cover.src} alt={p.cover.alt} fetchPriority="high" decoding="async" style={{ width: '100%', height: 'auto', maxHeight: '72svh', aspectRatio: p.cover.ratio, objectFit: 'cover', objectPosition: 'top' }} />
             <div className="wrap" style={{ padding: 'clamp(40px, 6vw, 96px) clamp(20px, 4.5vw, 64px) 0' }}>
@@ -175,7 +198,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
           </div>
         </section>
         )}
-        <section aria-label="Overview" className="wrap bw-over" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', columnGap: 'clamp(16px, 2vw, 32px)', rowGap: 40, padding: 'clamp(64px, 10vw, 160px) clamp(20px, 4.5vw, 64px)' }}>
+        <section aria-label="Overview" className="wrap bw-over" style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', columnGap: 'clamp(16px, 2vw, 32px)', rowGap: 40, padding: w.hero === 'plain' ? '170px clamp(20px, 4.5vw, 64px) clamp(64px, 10vw, 160px)' : 'clamp(64px, 10vw, 160px) clamp(20px, 4.5vw, 64px)' }}>
           <nav aria-label="Breadcrumb" style={{ gridColumn: '1 / -1', font: '500 15px/1.4 var(--font-sans)' }}>
             <ol style={{ display: 'flex', flexWrap: 'wrap', gap: 10, listStyle: 'none' }}>
               <li><Link to="/" className="bw-link">Home</Link></li>
@@ -185,7 +208,9 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
               <li aria-current="page">{p.title}</li>
             </ol>
           </nav>
-          <h2 style={{ gridColumn: FLIP ? '5 / 13' : '1 / 9', gridRow: 2, font: '500 clamp(38px, 7vw, 116px)/0.95 var(--sx-display)', letterSpacing: '-0.015em', color: t.ink }}>{w.statement}</h2>
+          {w.hero === 'plain'
+            ? <h1 className="bw-rise" style={{ gridColumn: FLIP ? '5 / 13' : '1 / 9', gridRow: 2, font: '500 clamp(38px, 7vw, 116px)/0.95 var(--sx-display)', letterSpacing: '-0.015em', color: t.ink }}>{p.title}</h1>
+            : <h2 style={{ gridColumn: FLIP ? '5 / 13' : '1 / 9', gridRow: 2, font: '500 clamp(38px, 7vw, 116px)/0.95 var(--sx-display)', letterSpacing: '-0.015em', color: t.ink }}>{w.statement}</h2>}
           <div style={{ gridColumn: FLIP ? '1 / 5' : '9 / 13', gridRow: 2, alignSelf: 'end', display: 'grid', gap: 28 }}>
             <p style={{ font: '400 clamp(17px, 1.45vw, 20px)/1.6 var(--font-sans)', color: t.ink }}>{p.brief}</p>
             <dl style={{ display: 'grid', gap: 12, font: '400 16px/1.45 var(--font-sans)' }}>
@@ -207,13 +232,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
 
         {w.boards.map((b, i) => <BoardView key={i} b={b} t={t} />)}
 
-        <section aria-label="Process" className="wrap bw-over" style={{ direction: FLIP ? 'rtl' : 'ltr', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(32px, 6vw, 96px)', padding: 'clamp(72px, 10vw, 160px) clamp(20px, 4.5vw, 64px)' }}>
-          {[['The challenge', p.challenge], ...(p.audience ? [['Who it was for', p.audience]] : [])].map(([h, v]) => (
-            <div key={h} style={{ direction: 'ltr' }}>
-              <h2 style={{ font: '500 clamp(24px, 2.6vw, 38px)/1.05 var(--sx-display)', letterSpacing: '-0.01em', color: t.accent }}>{h}</h2>
-              <p style={{ font: '400 clamp(17px, 1.45vw, 20px)/1.6 var(--font-sans)', marginTop: 14, maxWidth: '46ch' }}>{v}</p>
-            </div>
-          ))}
+        {sections.length > 0 && <section aria-label="Process" className="wrap bw-over" style={{ direction: FLIP ? 'rtl' : 'ltr', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(32px, 6vw, 96px)', padding: 'clamp(72px, 10vw, 160px) clamp(20px, 4.5vw, 64px)' }}>
           {sections.map(([h, v]) => (
             <div key={h} style={{ direction: 'ltr' }}>
               <h2 style={{ font: '500 clamp(24px, 2.6vw, 38px)/1.05 var(--sx-display)', letterSpacing: '-0.01em', color: t.accent }}>{h}</h2>
@@ -222,7 +241,7 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
                 : <ul style={{ listStyle: 'none', display: 'grid', gap: 10, marginTop: 14, font: '400 clamp(17px, 1.45vw, 20px)/1.5 var(--font-sans)', maxWidth: '46ch' }}>{v.map(i => <li key={i}>{i}</li>)}</ul>}
             </div>
           ))}
-        </section>
+        </section>}
 
         <section aria-label="Next" style={{ background: t.accent, color: t.onAccent, padding: 'clamp(48px, 7vw, 110px) 0' }}>
           <div className="wrap bw-next" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 24, flexWrap: 'wrap' }}>
