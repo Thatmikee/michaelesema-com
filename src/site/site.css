@@ -76,7 +76,7 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 .sx-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .sx-num { position: absolute; left: 2.2vw; top: 50%; transform: translateY(-50%); font: 500 clamp(56px, 7vw, 104px)/1 var(--sx-display); font-variant-numeric: lining-nums; overflow: hidden; min-width: 2ch; }
 .sx-num span { display: block; }
-.sx-thumbs { position: absolute; left: 18.5vw; top: 50%; transform: translateY(-50%); width: 15vw; display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
+.sx-thumbs { position: absolute; left: 18.5vw; top: 50%; transform: translateY(-50%); width: min(15vw, calc((100svh - 96px - (var(--n) - 1) * 14px) / var(--n) * 217 / 135)); display: grid; gap: 14px; list-style: none; margin: 0; padding: 0; }
 .sx-thumbs li { aspect-ratio: 217 / 135; background: var(--sx-pale); padding: 7%; opacity: 0.4; transition: opacity 0.35s; }
 .sx-thumbs li.on { opacity: 1; }
 .sx-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -188,6 +188,30 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 .bw-zoom { animation: bw-zoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @supports (animation-timeline: view()) {
   .bw-board { animation: bw-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+
+/* Project pages: a labelled set of pieces. Every piece sits on the same pale square,
+   the way the Work page frames its previews, so square posters, a tall poster and a
+   landscape photograph share one grid and one edge. The label keeps beside its set
+   while the set scrolls past, and the two columns mirror with the rest of the site. */
+.wrap.bw-set { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(16px, 2vw, 32px); padding-bottom: clamp(64px, 9vw, 140px); }
+.bw-set-text { grid-column: 9 / 13; grid-row: 1; align-self: start; position: sticky; top: 32px; }
+.bw-set-text h2 { font: 500 clamp(24px, 2.6vw, 38px)/1.05 var(--sx-display); letter-spacing: -0.01em; }
+.bw-set-text p { font: 400 clamp(17px, 1.45vw, 20px)/1.6 var(--sx-font); margin-top: 14px; text-wrap: balance; }
+.bw-tiles { grid-column: 1 / 9; grid-row: 1; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+.bw-flip .bw-set-text { grid-column: 1 / 5; }
+.bw-flip .bw-tiles { grid-column: 5 / 13; direction: rtl; }
+.bw-tile { position: relative; aspect-ratio: 1 / 1; background: var(--sx-pale); }
+.bw .bw-tile img { position: absolute; inset: 8%; width: 84%; height: 84%; max-width: none; object-fit: contain; }
+/* An odd piece at the end takes the whole row, so a set never leaves an empty cell. */
+.bw-tile:last-child:nth-child(odd) { grid-column: span 2; aspect-ratio: 2 / 1; }
+@media (max-width: 820px) {
+  .wrap.bw-set { display: block; }
+  .bw-set-text { position: static; margin-bottom: 24px; }
+}
+@media (max-width: 560px) {
+  .bw-tiles { grid-template-columns: 1fr; }
+  .bw-tile:last-child:nth-child(odd) { grid-column: auto; aspect-ratio: 1 / 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

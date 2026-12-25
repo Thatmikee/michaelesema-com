@@ -1,6 +1,6 @@
 # Michael Esema | llms.txt
 # https://michaelesema.com | https://llmstxt.org
-# Last updated: 2026-11-29
+# Last updated: 2026-12-25
 
 > Michael Esema (full name Michael Essien Esema) is a graphic and multimedia designer and business strategist based in the United Kingdom. He has designed brand identities, print and social media content since 2018.
 
@@ -37,6 +37,7 @@ Michael Esema has designed since 2018, when he became design lead, part-time, fo
 - B's Hive Hotels & Suites: logo and letterhead, 2019 to 2023.
 - Sarah Bellus: brand identity, printed menu and website. https://sarahbellus.com
 - Silent Party 9ja: identity and booking site for a silent-disco events brand. He was its part-time design lead from 2018 to February 2023.
+- Posters and social graphics: event posters for Silent Party 9ja, social graphics and a printed carrier bag for B's Hive Hotels & Suites, and a flyer for a weekly games night.
 
 ## Pages
 
@@ -45,5 +46,6 @@ Michael Esema has designed since 2018, when he became design lead, part-time, fo
 - https://michaelesema.com/work/sarah-bellus
 - https://michaelesema.com/work/silent-party-9ja
 - https://michaelesema.com/work/bs-hive
+- https://michaelesema.com/work/posters
 - https://michaelesema.com/about
 - https://michaelesema.com/privacy

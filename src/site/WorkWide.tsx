@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { PROJECTS } from '../work'
@@ -28,7 +28,7 @@ export default function WorkWide() {
               <motion.span key={active} initial={{ y: '60%', opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: '-60%', opacity: 0 }} transition={{ duration: 0.4, ease: EASE_OUT }}>{pad(active + 1)}</motion.span>
             </AnimatePresence>
           </div>
-          <ul className="sx-thumbs" aria-hidden="true">
+          <ul className="sx-thumbs" aria-hidden="true" style={{ '--n': n } as CSSProperties}>
             {PROJECTS.map((q, i) => (
               <li key={q.slug} className={i === active ? 'on' : undefined}><img src={q.cover.src} alt="" loading="lazy" /></li>
             ))}
@@ -40,7 +40,7 @@ export default function WorkWide() {
           </ul>
           <p className="sx-desc">{p.summary}</p>
           <Link className="sx-preview" to={`/work/${p.slug}`} aria-label={`View ${p.title}`} tabIndex={-1}>
-            <AnimatePresence mode="wait" initial={false}>
+            <AnimatePresence mode="popLayout" initial={false}>
               <motion.img key={p.slug} src={p.cover.src} alt={p.cover.alt} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
             </AnimatePresence>
           </Link>

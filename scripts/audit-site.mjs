@@ -12,7 +12,7 @@ const out = []
 const fails = []
 const log = (ok, item, detail = '') => { out.push(`${ok ? 'PASS' : 'FAIL'}  ${item}${detail ? '  ' + detail : ''}`); if (!ok) fails.push(item) }
 
-const pages = ['/', '/work', '/blog', '/about', '/privacy', '/work/sarah-bellus', '/work/silent-party-9ja', '/work/bs-hive']
+const pages = ['/', '/work', '/blog', '/about', '/privacy', '/work/sarah-bellus', '/work/silent-party-9ja', '/work/bs-hive', '/work/posters']
 const file = u => path.join(dist, u === '/' ? 'index.html' : `${u.slice(1)}.html`)
 const html = Object.fromEntries(pages.map(u => [u, fs.readFileSync(file(u), 'utf8')]))
 html['/404'] = fs.readFileSync(path.join(dist, '404.html'), 'utf8')

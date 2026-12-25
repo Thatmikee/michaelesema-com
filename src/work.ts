@@ -1,4 +1,10 @@
+import { INK, SNOW } from './site/tokens'
+
 export type Shot = { src: string; alt: string; ratio: string; fit?: 'contain'; span?: 2 }
+
+// One piece in a set. Both files are on disk (WebP, with a JPEG beside it), and the
+// pixel size is given so the browser holds the space before the picture arrives.
+export type Piece = { src: string; webp: string; alt: string; w: number; h: number }
 
 // A brand world gives a case study its own ground and its own board sequence,
 // the way the client's identity would. Every colour pair is checked for WCAG AA
@@ -12,10 +18,12 @@ export type Board =
   | { kind: 'flyers'; shots: Shot[]; caption?: string }
   | { kind: 'video'; src: string; poster: string; alt: string; caption?: string }
   | { kind: 'band'; text: string }
+  | { kind: 'set'; title: string; text: string; link?: { to: string; label: string }; pieces: Piece[] }
 
 // hero is 'scene' when the picture is a generated scene (title laid over it)
-// and 'screen' for a plain screenshot (title stacked below).
-export type World = { theme: Theme; statement: string; hero: 'scene' | 'screen'; boards: Board[] }
+// and 'screen' for a plain screenshot (title stacked below). 'plain' has no picture
+// at the top: the title takes the statement's place and leads straight into the work.
+export type World = { theme: Theme; boards: Board[] } & ({ hero: 'scene' | 'screen'; statement: string } | { hero: 'plain' })
 
 // Every field after `role` is optional on purpose: a case study shows only what
 // is true and sourced. Nothing here is filled in to make a page look complete.
@@ -24,13 +32,13 @@ export type Project = {
   home: boolean
   title: string
   discipline: string
-  years: string
+  years?: string
   role: string
   summary: string
   brief: string
-  challenge: string
+  challenge?: string
   audience?: string
-  made: string[]
+  made?: string[]
   process?: string
   outcome?: string
   world: World
@@ -198,6 +206,49 @@ export const PROJECTS: Project[] = [
       { src: '/work/bshive-board.jpg', alt: "The B's Hive letterhead on a stone desk beside a room key and a pen", ratio: '16 / 10', span: 2 },
       { src: '/work/bshive-letterhead.jpg', alt: "The B's Hive letterhead with logo, watermark and address footer", ratio: '210 / 297', fit: 'contain', span: 2 },
     ],
+  },
+  {
+    slug: 'posters',
+    home: true,
+    title: 'Posters and social graphics',
+    discipline: 'Event posters, social graphics, print',
+    role: 'Designer',
+    summary: "Event posters for Silent Party 9ja, social graphics and a printed carrier bag for B's Hive Hotels & Suites, and a flyer for a weekly games night.",
+    brief: 'Event posters, social graphics and print for a party brand, a hotel and a games night.',
+    // The site's own black and snow white, from tokens.ts. Ink on snow is 17.7.
+    world: {
+      theme: { ground: SNOW.hex, ink: INK.hex, accent: INK.hex, onAccent: SNOW.hex },
+      hero: 'plain',
+      boards: [
+        { kind: 'set', title: 'Silent Party 9ja',
+          text: "Posters for silent parties in Ilorin, Osogbo and Abuja, 2019 to 2020. I was the brand's part-time design lead from 2018 to February 2023.",
+          link: { to: '/work/silent-party-9ja', label: 'View the Silent Party 9ja project' },
+          pieces: [
+            { src: '/work/sp-ilorin-jan-2020.jpg', webp: '/work/sp-ilorin-jan-2020.webp', w: 1051, h: 1051, alt: 'Ilorin Silent Party poster, January 2020, Lights by Pheyt presents: white block lettering inside a rainbow hand-drawn headphone arch topped with a city skyline, on dark navy' },
+            { src: '/work/sp-osun-oct-24.jpg', webp: '/work/sp-osun-oct-24.webp', w: 1040, h: 1040, alt: 'Osun Silent Party poster, 24 October, 9pm, Osogbo: white lettering between yellow headphones under a yellow city skyline, on purple waves' },
+            { src: '/work/sp-ilorin-nov-7.jpg', webp: '/work/sp-ilorin-nov-7.webp', w: 800, h: 800, alt: 'Ilorin Silent Party poster, Saturday 7 November, Venus Lounge: brushed white lettering and a hand-drawn pink and blue headphone on a pink to yellow ground' },
+            { src: '/work/sp-abuja-nov-2020.jpg', webp: '/work/sp-abuja-nov-2020.webp', w: 1000, h: 1000, alt: "Abuja Silent Party poster, 13 November 2020, 8pm, B's Hive with Lights by Pheyt: white lettering inside orange glitter headphones over a crowd in silhouette" },
+            { src: '/work/sp-abuja-dec-18.jpg', webp: '/work/sp-abuja-dec-18.webp', w: 761, h: 1080, alt: "Abuja Silent Party poster, Friday 18 December, 7pm, B's Hive with Lights by Pheyt: dark 3D lettering lit in neon green under a red and yellow neon headphone, above a city skyline" },
+            { src: '/work/sp-ilorin-instagram.jpg', webp: '/work/sp-ilorin-instagram.webp', w: 1186, h: 1324, alt: 'The January 2020 Ilorin Silent Party poster in a post by the verified Instagram account silentparty9ja' },
+          ] },
+        { kind: 'set', title: "B's Hive Hotels & Suites",
+          text: 'Social graphics for the hotel in Abuja, and the logo I designed for it, printed on a carrier bag.',
+          link: { to: '/work/bs-hive', label: "View the B's Hive Hotels & Suites project" },
+          pieces: [
+            { src: '/work/bsh-carrier-bag.jpg', webp: '/work/bsh-carrier-bag.webp', w: 600, h: 450, alt: "Photograph of a white carrier bag printed with the B's Hive Hotels & Suites logo, the line a taste of good living, and the hotel's address" },
+            { src: '/work/bsh-eid-el-maulud.jpg', webp: '/work/bsh-eid-el-maulud.webp', w: 1000, h: 1000, alt: "Eid El-Maulud greeting from B's Hive Hotel & Suites: navy script lettering on light grey, with teal and orange lattice shapes and a lantern" },
+            { src: '/work/bsh-friday-special.jpg', webp: '/work/bsh-friday-special.webp', w: 1000, h: 1000, alt: "B's Hive Friday Special Day offer, 10% off all drinks from 7pm to 9pm every Friday night: gold line lettering over purple smoke on navy, with a mug of beer" },
+            { src: '/work/bsh-karaoke-wednesday.jpg', webp: '/work/bsh-karaoke-wednesday.webp', w: 1000, h: 1000, alt: "B's Hive karaoke flyer, every Wednesday from 6pm to 9pm: silver lettering under two chrome microphones on a purple ground" },
+          ] },
+        { kind: 'set', title: 'Game Night',
+          text: "A flyer for The Weekend Shutdown's weekly games night at The Hangover.",
+          pieces: [
+            { src: '/work/game-night.jpg', webp: '/work/game-night.webp', w: 720, h: 726, alt: 'Game Night flyer, The Weekend Shutdown at The Hangover, 6pm every Saturday: red and black graffiti lettering on white, above a stack of red cups and a ping-pong ball' },
+          ] },
+      ],
+    },
+    cover: { src: '/work/posters-cover.jpg', alt: 'Eight posters and social graphics in two rows: silent parties in Abuja, Ilorin and Osun, an Eid greeting, a game night and a karaoke night', ratio: '16 / 10' },
+    shots: [],
   },
 ]
 
