@@ -23,7 +23,7 @@ body.sx-body { background: var(--sx-snow) !important; background-image: none !im
    on the dark panel. Two-class selectors so they beat `.sx a { color: inherit }`. */
 .sx .sx-crumbs { margin: 0 0 28px; }
 .sx .sx-crumbs ol { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; font: 500 15px/24px var(--sx-font); color: var(--sx-grey); }
-.sx .sx-crumbs a { color: var(--sx-grey); text-decoration: underline; text-underline-offset: 4px; }
+.sx .sx-crumbs a { color: var(--sx-grey); text-decoration: underline; text-underline-offset: 4px; padding-block: 3px; }
 .sx .sx-legal { position: absolute; left: var(--sx-gutter); bottom: 12px; font: 600 14px/24px var(--sx-font); color: var(--sx-snow); text-decoration: underline; text-underline-offset: 4px; opacity: 0.85; }
 .sx .sx-legal:hover { opacity: 1; }
 .sx-main { position: relative; outline: none; }
@@ -32,7 +32,10 @@ body.sx-body { background: var(--sx-snow) !important; background-image: none !im
 
 /* Chrome: top bar, mark, vertical nav */
 .sx-bar { position: fixed; top: 0; left: 0; right: 0; height: 8px; background: var(--sx-ink); z-index: 60; }
-.sx-mark { position: fixed; top: 18px; left: var(--sx-gutter); width: 22px; height: 22px; z-index: 60; display: block; opacity: 0.9; }
+/* The mark is 22px to the eye and 44px to the finger: padding widens the touch area and an
+   equal negative margin holds the drawing where it was. Its focus ring keeps its old size. */
+.sx-mark { position: fixed; top: 18px; left: var(--sx-gutter); width: 22px; height: 22px; z-index: 60; display: block; opacity: 0.9; box-sizing: content-box; padding: 11px; margin: -11px; }
+.sx-mark:focus-visible { outline-offset: -8px; }
 /* Top-right corner, but the links are flush left inside it (ragged right) rather than the
    usual right-aligned stack. Project pages use the same alignment in BrandWorld.tsx. */
 .sx-nav { position: fixed; top: 14px; right: var(--sx-gutter); z-index: 60; display: grid; justify-items: start; }
@@ -87,7 +90,7 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 .sx-desc { position: absolute; left: 40vw; bottom: 9vh; width: 17vw; font: 700 14px/1.4 var(--sx-font); margin: 0; }
 .sx-preview { position: absolute; left: 57.8vw; top: 50%; transform: translateY(-50%); width: 40vw; aspect-ratio: 16 / 10; background: var(--sx-pale); overflow: hidden; padding: clamp(18px, 4.2vw, 60px); display: block; }
 .sx-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sx-view { position: absolute; left: 57.8vw; bottom: 9vh; font: 800 13px/1 var(--sx-font); text-transform: uppercase; color: var(--sx-ink); }
+.sx-view { position: absolute; left: 57.8vw; bottom: calc(9vh - 6px); padding: 6px 0; font: 800 13px/1 var(--sx-font); text-transform: uppercase; color: var(--sx-ink); }
 
 /* Work: plain stack on small screens */
 .sx-stack { list-style: none; margin: 0; padding: 112px var(--sx-gutter) 48px; display: grid; gap: 56px; }
@@ -101,7 +104,7 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 .sx-about { padding: 160px var(--sx-gutter) 96px; max-width: 1200px; }
 .sx-page-title { font: 500 clamp(40px, 5vw, 72px)/1.05 var(--sx-display); letter-spacing: -0.01em; margin: 0 0 10px; }
 .sx-meta { font: 500 15px/1.4 var(--sx-font); color: var(--sx-grey); margin: 0 0 24px; }
-.sx .sx-link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; font-weight: 700; }
+.sx .sx-link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; font-weight: 700; padding-block: 2px; }
 .sx-row { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 28px 0; }
 .sx-label { font: 800 14px/1.4 var(--sx-font); text-transform: uppercase; color: var(--sx-grey); margin: 0; }
 .sx-prose p { font: 500 clamp(17px, 1.45vw, 20px)/1.55 var(--sx-font); max-width: 62ch; margin: 0 0 14px; }
@@ -124,8 +127,17 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
 .sx-wipe[data-phase='cover'] .sx-col { transform: scaleY(1); }
 .sx-wipe[data-phase='reveal'] .sx-col { transform-origin: top; }
 
+/* Below 1100 the page runs the full width, so a menu that stayed put would sit on top of
+   the text and pictures scrolling under it. There the menu and mark take their place at the
+   top of the page and scroll away with it, as they already do on project pages. Text pages
+   need the same up to 1280, where their column first stops short of the menu. The Work
+   stage (1100 and up) is built around them and keeps them in view. */
 @media (max-width: 1099px) {
   .sx-nav a { font-size: 14px; line-height: 24px; }
+  .sx-mark, .sx-nav { position: absolute; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  body:has(.sx-about) .sx-mark, body:has(.sx-about) .sx-nav { position: absolute; }
 }
 @media (max-width: 700px) {
   /* Small screens rearrange: text flows down, the name stacks on two lines and
@@ -179,7 +191,13 @@ html.sx-gate body::before { content: ''; position: fixed; inset: 0; z-index: 99;
   .sx-nav { display: flex; gap: 22px; top: 12px; }
   .sx-top { padding-top: 64px; }
 }
-@media (max-height: 600px) and (max-width: 400px) { .sx-nav { gap: 12px; } }
+/* On a narrow short screen that row ends close to the mark, so there the mark's touch area
+   keeps to the 24px minimum and stays off the last link. Same focus ring as everywhere. */
+@media (max-height: 600px) and (max-width: 400px) {
+  .sx-nav { gap: 12px; }
+  .sx-mark { padding: 1px; margin: -1px; }
+  .sx-mark:focus-visible { outline-offset: 2px; }
+}
 /* Project pages: entrances are CSS too. Boards fade up as they scroll into view where
    the browser supports scroll-driven animation, and simply show everywhere else. */
 @keyframes bw-rise { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: none; } }
