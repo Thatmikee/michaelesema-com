@@ -130,9 +130,10 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
   ] as [string, string | string[] | undefined][]).filter((s): s is [string, string | string[]] => Boolean(s[1]))
 
   // The links sit on the left when the corners are swapped, so they come first in the code
-  // and Tab follows what the eye sees.
+  // and Tab follows what the eye sees. The mark is 22px to the eye and 44px to the finger
+  // (padding with an equal negative margin), the same as .sx-mark in site.css.
   const mark = (
-    <Link to="/" aria-label="Michael Esema, home" style={{ position: 'absolute', ...(FLIP ? { right: 'var(--sx-gutter)' } : { left: 'var(--sx-gutter)' }), top: 18, width: 22, height: 22, display: 'block' }}><Mark onDark={dark} /></Link>
+    <Link to="/" aria-label="Michael Esema, home" className="bw-mark" style={{ position: 'absolute', ...(FLIP ? { right: 'var(--sx-gutter)' } : { left: 'var(--sx-gutter)' }), top: 18, width: 22, height: 22, display: 'block', boxSizing: 'content-box', padding: 11, margin: -11 }}><Mark onDark={dark} /></Link>
   )
   const nav = (
     <nav aria-label="Primary" style={{ position: 'absolute', [FLIP ? 'left' : 'right']: 'var(--sx-gutter)', top: 14, display: 'grid', justifyItems: 'start' }}>
@@ -241,7 +242,8 @@ export default function BrandWorld({ p, w, next }: { p: Project; w: World; next:
         .bw a:focus-visible, .bw button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
         .bw-nav { color: inherit; text-decoration: none; }
         .bw-nav:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-        .bw-link { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+        .bw-link { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; padding-block: 3px; margin-block: -3px; }
+        .bw a.bw-mark:focus-visible { outline-offset: -7px; }
         .bw-btn { font: 600 16px/1 var(--font-sans); height: 44px; padding: 0 22px; background: transparent; color: inherit; border: 2px solid currentColor; border-radius: var(--radius); cursor: pointer; }
         .bw-btn:hover { opacity: 0.8; }
         @media (min-width: 701px) { .bw-flip .bw-next { flex-direction: row-reverse; } }
